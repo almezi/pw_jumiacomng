@@ -2,10 +2,6 @@ import { test, expect } from "@playwright/test";
 
 test.describe("Homepage Tests", () => {
   test.beforeEach(async ({ page }) => {
-    // Close any popup that appears
-    page.on("popup", async (popup) => {
-      await popup.close();
-    });
     await page.goto("https://www.jumia.com.ng/");
   });
   test("homepage has correct title", { tag: "@homepage" }, async ({ page }) => {
